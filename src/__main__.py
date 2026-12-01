@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from .assembly import parse_assembly
+from .codec import encode_instruction
 from .isa import describe_fields
 
 
@@ -16,16 +17,26 @@ def add_assembler(commands):
     parser.add_argument("-o", "--output", type=Path, required=True,
                         help="выходной бинарный файл")
     parser.add_argument("-t", "--test", action="store_true",
-                        help="напечатать поля команд")
+                        help="напечатать байты каждой команды")
+    parser.add_argument("--fields", action="store_true",
+                        help="показать промежуточные поля A–D")
     parser.set_defaults(action=assemble)
 
 
 def assemble(args):
-    """Прочитать программу и при тестировании показать её поля."""
+    """Собрать программу в бинарный файл и показать выбранные детали."""
     instructions = parse_assembly(args.input.read_text(encoding="utf-8-sig"))
-    if args.test:
+    payloads = [encode_instruction(item) for item in instructions]
+    program = b"".join(payloads)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_bytes(program)
+    if args.fields:
         for instruction in instructions:
             print(describe_fields(instruction))
+    if args.test:
+        for data in payloads:
+            print(", ".join(f"0x{byte:02X}" for byte in data))
+    print(f"Размер двоичного файла: {len(program)} байт")
 
 
 def main(argv=None):
