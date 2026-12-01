@@ -1,0 +1,13 @@
+# Ячейки 40 и 42 содержат разные числа, чтобы проверить смещение.
+- {op: load, dst: 1, value: 40}
+- {op: load, dst: 2, value: 128}
+- {op: write, addr: 1, src: 2}
+- {op: load, dst: 3, value: 42}
+- {op: load, dst: 2, value: 65}
+- {op: write, addr: 3, src: 2}
+
+# r4 = 12 | memory[40 + 2] = 77. Результат записывается по адресу 50.
+- {op: load, dst: 4, value: 12}
+- {op: or, base: 1, offset: 2, dst: 4}
+- {op: load, dst: 5, value: 50}
+- {op: write, addr: 5, src: 4}

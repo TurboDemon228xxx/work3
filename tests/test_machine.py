@@ -38,6 +38,11 @@ class MachineTests(unittest.TestCase):
         self.assertEqual(machine.registers[1], 0)
         self.assertEqual(machine.dump(3, 5), {3: 0, 4: 0, 5: 0})
 
+    def test_or_uses_base_offset_and_previous_destination_value(self):
+        machine = execute_example("alu.yaml")
+        self.assertEqual(machine.dump(50, 50), {50: 77})
+        self.assertEqual(machine.dump(40, 42), {40: 128, 41: 0, 42: 65})
+
     def test_invalid_binary(self):
         cases = {
             "0F": "неизвестный код",
