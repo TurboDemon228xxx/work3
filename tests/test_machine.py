@@ -43,6 +43,21 @@ class MachineTests(unittest.TestCase):
         self.assertEqual(machine.dump(50, 50), {50: 77})
         self.assertEqual(machine.dump(40, 42), {40: 128, 41: 0, 42: 65})
 
+    def test_three_vectors_are_written_to_a_separate_range(self):
+        examples = (
+            ("vector_a.yaml", [0, 1, 2, 3, 4, 5, 6],
+             [240, 241, 242, 243, 244, 245, 246]),
+            ("vector_b.yaml", [15, 16, 31, 32, 63, 64, 127],
+             [255, 240, 255, 240, 255, 240, 255]),
+            ("vector_c.yaml", [128, 225, 240, 255, 256, 300, 511],
+             [240, 241, 240, 255, 496, 508, 511]),
+        )
+        for filename, inputs, outputs in examples:
+            with self.subTest(filename=filename):
+                machine = execute_example(filename)
+                self.assertEqual(list(machine.dump(16, 22).values()), inputs)
+                self.assertEqual(list(machine.dump(32, 38).values()), outputs)
+
     def test_invalid_binary(self):
         cases = {
             "0F": "неизвестный код",
