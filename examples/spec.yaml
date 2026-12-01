@@ -1,0 +1,5 @@
+# Все четыре теста из спецификации, в исходном порядке
+- {op: load, dst: 11, value: 153}
+- {op: read, dst: 31, addr: 3}
+- {op: write, addr: 16, src: 29}
+- {op: or, base: 20, offset: 1, dst: 3}
