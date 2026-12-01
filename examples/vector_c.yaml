@@ -1,0 +1,54 @@
+# Входной вектор [128,225,240,255,256,300,511] по адресам 16–22.
+# r1 — база входа, r2 — адрес записи, r3 — значение, r4 — результат OR.
+- {op: load, dst: 1, value: 16}
+- {op: load, dst: 2, value: 16}
+- {op: load, dst: 3, value: 128}
+- {op: write, addr: 2, src: 3}
+- {op: load, dst: 2, value: 17}
+- {op: load, dst: 3, value: 225}
+- {op: write, addr: 2, src: 3}
+- {op: load, dst: 2, value: 18}
+- {op: load, dst: 3, value: 240}
+- {op: write, addr: 2, src: 3}
+- {op: load, dst: 2, value: 19}
+- {op: load, dst: 3, value: 255}
+- {op: write, addr: 2, src: 3}
+- {op: load, dst: 2, value: 20}
+- {op: load, dst: 3, value: 256}
+- {op: write, addr: 2, src: 3}
+- {op: load, dst: 2, value: 21}
+- {op: load, dst: 3, value: 300}
+- {op: write, addr: 2, src: 3}
+- {op: load, dst: 2, value: 22}
+- {op: load, dst: 3, value: 511}
+- {op: write, addr: 2, src: 3}
+
+# Для каждого элемента заново загрузить 240 и записать результат в 32–38.
+- {op: load, dst: 4, value: 240}
+- {op: or, base: 1, offset: 0, dst: 4}
+- {op: load, dst: 2, value: 32}
+- {op: write, addr: 2, src: 4}
+- {op: load, dst: 4, value: 240}
+- {op: or, base: 1, offset: 1, dst: 4}
+- {op: load, dst: 2, value: 33}
+- {op: write, addr: 2, src: 4}
+- {op: load, dst: 4, value: 240}
+- {op: or, base: 1, offset: 2, dst: 4}
+- {op: load, dst: 2, value: 34}
+- {op: write, addr: 2, src: 4}
+- {op: load, dst: 4, value: 240}
+- {op: or, base: 1, offset: 3, dst: 4}
+- {op: load, dst: 2, value: 35}
+- {op: write, addr: 2, src: 4}
+- {op: load, dst: 4, value: 240}
+- {op: or, base: 1, offset: 4, dst: 4}
+- {op: load, dst: 2, value: 36}
+- {op: write, addr: 2, src: 4}
+- {op: load, dst: 4, value: 240}
+- {op: or, base: 1, offset: 5, dst: 4}
+- {op: load, dst: 2, value: 37}
+- {op: write, addr: 2, src: 4}
+- {op: load, dst: 4, value: 240}
+- {op: or, base: 1, offset: 6, dst: 4}
+- {op: load, dst: 2, value: 38}
+- {op: write, addr: 2, src: 4}
