@@ -15,7 +15,10 @@ class Machine:
         """Изменить состояние по одной декодированной команде."""
         name = instruction.operation
         if name == "or":
-            raise ValueError("исполнение or появится на этапе АЛУ")
+            base, offset, dst = instruction.operands
+            address = self.registers[base] + offset
+            self.registers[dst] |= self.memory.get(address, 0)
+            return
         first, second = instruction.operands
         if name == "load":
             self.registers[first] = second
