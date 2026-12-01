@@ -1,0 +1,24 @@
+# Инициализация массива [7, 21, 99] по адресам 10–12
+- {op: load, dst: 1, value: 10}
+- {op: load, dst: 2, value: 7}
+- {op: write, addr: 1, src: 2}
+- {op: load, dst: 1, value: 11}
+- {op: load, dst: 2, value: 21}
+- {op: write, addr: 1, src: 2}
+- {op: load, dst: 1, value: 12}
+- {op: load, dst: 2, value: 99}
+- {op: write, addr: 1, src: 2}
+
+# Копирование в ячейки 20–22 через регистр 2
+- {op: load, dst: 1, value: 10}
+- {op: read, dst: 2, addr: 1}
+- {op: load, dst: 3, value: 20}
+- {op: write, addr: 3, src: 2}
+- {op: load, dst: 1, value: 11}
+- {op: read, dst: 2, addr: 1}
+- {op: load, dst: 3, value: 21}
+- {op: write, addr: 3, src: 2}
+- {op: load, dst: 1, value: 12}
+- {op: read, dst: 2, addr: 1}
+- {op: load, dst: 3, value: 22}
+- {op: write, addr: 3, src: 2}

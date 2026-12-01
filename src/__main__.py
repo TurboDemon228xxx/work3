@@ -1,12 +1,14 @@
 """Командная строка учебной виртуальной машины."""
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
 from .assembly import parse_assembly
 from .codec import encode_instruction
 from .isa import describe_fields
+from .machine import run_program
 
 
 def add_assembler(commands):
@@ -39,11 +41,44 @@ def assemble(args):
     print(f"Размер двоичного файла: {len(program)} байт")
 
 
+def parse_range(text):
+    """Принять неотрицательные адреса в форме НАЧАЛО:КОНЕЦ."""
+    try:
+        start, end = map(int, text.split(":"))
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("нужен диапазон НАЧАЛО:КОНЕЦ") from exc
+    if not 0 <= start <= end:
+        raise argparse.ArgumentTypeError("нужно 0 ≤ НАЧАЛО ≤ КОНЕЦ")
+    return start, end
+
+
+def add_runner(commands):
+    """Задать пути и адреса дампа для интерпретатора."""
+    parser = commands.add_parser("run", help="выполнить двоичную программу")
+    parser.add_argument("-i", "--input", type=Path, required=True,
+                        help="входной бинарный файл")
+    parser.add_argument("-o", "--output", type=Path, required=True,
+                        help="выходной JSON с дампом памяти")
+    parser.add_argument("-r", "--range", type=parse_range, required=True,
+                        help="диапазон адресов НАЧАЛО:КОНЕЦ включительно")
+    parser.set_defaults(action=run)
+
+
+def run(args):
+    """Исполнить бинарную программу и записать выбранные ячейки памяти."""
+    machine = run_program(args.input.read_bytes())
+    report = json.dumps(machine.dump(*args.range), indent=2) + "\n"
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(report, encoding="utf-8")
+    print(f"Дамп памяти: {args.output}")
+
+
 def main(argv=None):
     """Выполнить команду и сообщить об ошибке через stderr."""
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     add_assembler(commands)
+    add_runner(commands)
     args = parser.parse_args(argv)
     try:
         args.action(args)
