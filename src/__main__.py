@@ -11,6 +11,9 @@ from .isa import describe_fields
 from .machine import run_program
 
 
+MIN_ADDRESS = 0
+
+
 def add_assembler(commands):
     """Задать пути и флаги ассемблера."""
     parser = commands.add_parser("assemble", help="собрать YAML-программу")
@@ -47,7 +50,7 @@ def parse_range(text):
         start, end = map(int, text.split(":"))
     except ValueError as exc:
         raise argparse.ArgumentTypeError("нужен диапазон НАЧАЛО:КОНЕЦ") from exc
-    if not 0 <= start <= end:
+    if not MIN_ADDRESS <= start <= end:
         raise argparse.ArgumentTypeError("нужно 0 ≤ НАЧАЛО ≤ КОНЕЦ")
     return start, end
 

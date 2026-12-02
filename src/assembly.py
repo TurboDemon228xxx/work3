@@ -5,6 +5,9 @@ import yaml
 from .isa import OPERATIONS, Instruction
 
 
+MIN_OPERAND = 0
+
+
 class AssemblyLoader(yaml.SafeLoader):
     """Загрузчик стандартных YAML-типов с проверкой повторных ключей."""
 
@@ -20,7 +23,7 @@ class AssemblyLoader(yaml.SafeLoader):
 def read_operand(mapping, key, width):
     """Проверить целый операнд на соответствие ширине поля."""
     value = mapping[key]
-    if type(value) is not int or not 0 <= value < (1 << width):
+    if type(value) is not int or not MIN_OPERAND <= value < (1 << width):
         raise ValueError(f"{key}: ожидается целое число 0–{(1 << width) - 1}")
     return value
 
